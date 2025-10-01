@@ -1,0 +1,29 @@
+{
+  "system": {
+    "version": "9.0",
+    "auto_update": true,
+    "stealth_mode": true,
+    "encryption_enabled": true
+  },
+  "c2_servers": {
+    "primary": "https://c2.siera-network.com",
+    "secondary": "https://backup.siera-tor.onion",
+    "fallback": "http://192.168.1.100:8080"
+  },
+  "malware": {
+    "default_port": 4444,
+    "polymorphic": true,
+    "anti_analysis": true,
+    "persistence_methods": ["registry", "service", "scheduled_task"]
+  },
+  "encryption": {
+    "algorithm": "AES-256-GCM",
+    "key_derivation": "PBKDF2-HMAC-SHA256",
+    "key_rotation_days": 7
+  },
+  "communication": {
+    "protocol": "HTTPS",
+    "obfuscation": "base64+xor",
+    "heartbeat_interval": 300
+  }
+}
