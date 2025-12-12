@@ -3,9 +3,34 @@ import os
 import sys
 import platform
 import subprocess
-import winreg
 import tempfile
 from colorama import Fore, Style
+
+# Conditional import for winreg (Windows only)
+if platform.system().lower() == 'windows':
+    import winreg
+else:
+    # Create a mock winreg module for non-Windows systems
+    class MockWinReg:
+        @staticmethod
+        def HKEY_LOCAL_MACHINE():
+            pass
+            
+        @staticmethod
+        def CreateKeyEx(*args, **kwargs):
+            return MockKey()
+            
+        @staticmethod
+        def SetValueEx(*args, **kwargs):
+            pass
+    
+    class MockKey:
+        def __enter__(self):
+            return self
+        def __exit__(self, *args):
+            pass
+    
+    winreg = MockWinReg()
 
 class StealthSystem:
     def __init__(self):
@@ -111,3 +136,12 @@ class StealthSystem:
                     os.remove(os.path.join(temp_dir, file))
                 except:
                     pass
+
+    def remove_evidence(self):
+        """Удаление улик"""
+        # Удаляем временные файлы
+        self.cleanup()
+        
+        # В реальной реализации здесь будет больше действий по очистке
+        # таких как очистка браузерных данных, истории команд и т.д.
+        pass

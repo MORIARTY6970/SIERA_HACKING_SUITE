@@ -7,8 +7,12 @@ from email.mime.text import MIMEText
 from email.mime.base import MIMEBase
 from email import encoders
 from http.server import HTTPServer, BaseHTTPRequestHandler
-import qrcode
 from colorama import Fore, Style
+
+try:
+    import qrcode
+except ImportError:
+    qrcode = None  # Set to None if not available
 
 class SocialEngineering:
     def __init__(self):
@@ -76,6 +80,11 @@ class SocialEngineering:
     
     def generate_malicious_qr(self, url, filename):
         """Генерация QR-кода с вредоносной ссылкой"""
+        if qrcode is None:
+            print(f"{Fore.RED}[-] Модуль qrcode недоступен{Style.RESET_ALL}")
+            input("Нажмите Enter...")
+            return
+            
         qr = qrcode.QRCode(version=1, box_size=10, border=5)
         qr.add_data(url)
         qr.make(fit=True)
@@ -84,6 +93,13 @@ class SocialEngineering:
         img.save(filename)
         print(f"{Fore.GREEN}[+] QR-код сохранен как {filename}{Style.RESET_ALL}")
     
+    def start_phishing_server(self, port):
+        """Запуск фишингового сервера"""
+        print(f"{Fore.RED}[-] Функция фишингового сервера временно недоступна{Style.RESET_ALL}")
+        # NOTE: Full implementation would require a custom HTTP server to capture credentials
+        # This is a placeholder to avoid errors
+        input("Нажмите Enter...")
+
     def social_menu(self):
         """Меню социальной инженерии"""
         while True:
@@ -101,4 +117,34 @@ class SocialEngineering:
             choice = input(f"{Fore.CYAN}Выберите метод:{Style.RESET_ALL} ")
             
             if choice == '01':
-                service = input("Сервис (
+                service = input("Сервис (facebook/paypal): ")
+                page = self.create_phishing_page(service)
+                with open(f"phishing_{service}.html", "w") as f:
+                    f.write(page)
+                print(f"{Fore.GREEN}[+] Фишинговая страница создана: phishing_{service}.html{Style.RESET_ALL}")
+                input("Нажмите Enter...")
+                
+            elif choice == '02':
+                target = input("Целевой email: ")
+                sender = input("Отправитель email: ")
+                password = input("Пароль отправителя: ")
+                subject = input("Тема письма: ")
+                message = input("Текст письма: ")
+                self.send_phishing_email(target, sender, password, subject, message)
+                input("Нажмите Enter...")
+                
+            elif choice == '03':
+                url = input("Целевой URL: ")
+                filename = input("Имя файла QR-кода: ")
+                self.generate_malicious_qr(url, filename)
+                input("Нажмите Enter...")
+                
+            elif choice == '04':
+                port = int(input("Порт для сервера: "))
+                self.start_phishing_server(port)
+                input("Нажмите Enter...")
+                
+            elif choice == '00':
+                break
+            else:
+                print(f"{Fore.RED}Неверный выбор!{Style.RESET_ALL}")
