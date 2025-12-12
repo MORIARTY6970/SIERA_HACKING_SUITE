@@ -1,8 +1,12 @@
 # utils/validator.py
 import re
 import ipaddress
-import validators
 from colorama import Fore, Style
+
+try:
+    import validators
+except ImportError:
+    validators = None  # Set to None if not available
 
 class InputValidator:
     """Класс для валидации входных данных"""
@@ -16,7 +20,12 @@ class InputValidator:
     @staticmethod
     def validate_url(url):
         """Валидация URL"""
-        return validators.url(url)
+        if validators is not None:
+            return validators.url(url)
+        else:
+            # Fallback regex-based URL validation
+            pattern = r'^https?://(?:[-\w.])+(?:\:[0-9]+)?(?:/(?:[\w/_.])*(?:\?(?:[\w&=%.])*)?(?:\#(?:[\w.])*)?)?$'
+            return re.match(pattern, url) is not None
     
     @staticmethod
     def validate_ip(ip):

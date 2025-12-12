@@ -2,10 +2,18 @@
 import socket
 import requests
 import dns.resolver
-import whois
-import shodan
 from colorama import Fore, Style
 import json
+
+try:
+    import whois
+except ImportError:
+    whois = None  # Set to None if not available
+
+try:
+    import shodan
+except ImportError:
+    shodan = None  # Set to None if not available
 
 class ReconIntelligence:
     def __init__(self):
@@ -16,13 +24,16 @@ class ReconIntelligence:
         print(f"{Fore.CYAN}[+] Разведка домена: {domain}{Style.RESET_ALL}")
         
         # WHOIS информация
-        try:
-            w = whois.whois(domain)
-            print(f"{Fore.GREEN}[+] WHOIS информация:{Style.RESET_ALL}")
-            print(f"  Регистратор: {w.registrar}")
-            print(f"  Создан: {w.creation_date}")
-            print(f"  Истекает: {w.expiration_date}")
-        except: pass
+        if whois is not None:
+            try:
+                w = whois.whois(domain)
+                print(f"{Fore.GREEN}[+] WHOIS информация:{Style.RESET_ALL}")
+                print(f"  Регистратор: {w.registrar}")
+                print(f"  Создан: {w.creation_date}")
+                print(f"  Истекает: {w.expiration_date}")
+            except: pass
+        else:
+            print(f"{Fore.YELLOW}[-] Модуль whois недоступен{Style.RESET_ALL}")
         
         # DNS записи
         record_types = ['A', 'AAAA', 'MX', 'NS', 'TXT', 'CNAME']
@@ -91,6 +102,10 @@ class ReconIntelligence:
 
     def shodan_search(self, query):
         """Поиск через Shodan"""
+        if shodan is None:
+            print(f"{Fore.RED}[-] Модуль shodan недоступен{Style.RESET_ALL}")
+            return
+            
         if not self.shodan_api:
             print(f"{Fore.RED}[-] Shodan API ключ не установлен{Style.RESET_ALL}")
             return
