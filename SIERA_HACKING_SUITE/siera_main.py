@@ -58,8 +58,7 @@ class SIERAMain:
         # Проверка зависимостей
         missing_deps = install_dependencies()
         if missing_deps:
-            print(f"{Fore.YELLOW}[*] Установка недостающих зависимостей...{Style.RESET_ALL}")
-            install_dependencies()
+            print(f"{Fore.YELLOW}[*] Проверьте установку зависимостей и повторите запуск при необходимости.{Style.RESET_ALL}")
         
         # Инициализация модулей
         self.load_modules()
