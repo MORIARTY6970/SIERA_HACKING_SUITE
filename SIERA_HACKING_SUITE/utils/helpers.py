@@ -47,22 +47,35 @@ def calculate_hash(filepath, algorithm='sha256'):
 def check_dependencies():
     """Проверка зависимостей"""
     dependencies = [
-        'colorama', 'cryptography', 'requests', 'scapy', 'paramiko',
-        'pillow', 'psutil', 'pynput', 'python-nmap', 'stem'
+        ("colorama", "colorama"),
+        ("cryptography", "cryptography"),
+        ("requests", "requests"),
+        ("scapy", "scapy"),
+        ("paramiko", "paramiko"),
+        ("PIL", "pillow"),
+        ("psutil", "psutil"),
+        ("pynput", "pynput"),
+        ("nmap", "python-nmap"),
+        ("stem", "stem"),
+        ("bs4", "beautifulsoup4"),
+        ("selenium", "selenium"),
+        ("Crypto", "pycryptodome"),
+        ("openai", "openai"),
     ]
     
     missing = []
-    for dep in dependencies:
+    for import_name, pip_name in dependencies:
         try:
-            __import__(dep)
+            __import__(import_name)
         except ImportError:
-            missing.append(dep)
+            missing.append(pip_name)
     
     return missing
 
-def install_dependencies():
+def install_dependencies(missing=None):
     """Установка зависимостей"""
-    missing = check_dependencies()
+    if missing is None:
+        missing = check_dependencies()
     if missing:
         print(f"{Fore.YELLOW}[*] Установка недостающих зависимостей...{Style.RESET_ALL}")
         for dep in missing:
@@ -73,6 +86,7 @@ def install_dependencies():
                 print(f"{Fore.RED}[-] Ошибка установки: {dep}{Style.RESET_ALL}")
     else:
         print(f"{Fore.GREEN}[+] Все зависимости установлены{Style.RESET_ALL}")
+    return missing
 
 def get_system_info():
     """Получение информации о системе"""
